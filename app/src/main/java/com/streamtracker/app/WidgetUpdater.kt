@@ -107,12 +107,16 @@ object WidgetUpdater {
             PendingIntent.getActivity(app, 1, Intent(app, MainActivity::class.java), flags)
         )
 
-        val showUpcoming = Store.settings(app).optBoolean("widgetUpcoming", true)
-        val upVis = if (showUpcoming) View.VISIBLE else View.GONE
-        rv.setViewVisibility(R.id.row_upcoming, upVis)
-        rv.setViewVisibility(R.id.row_upcomingMention, upVis)
-
         fun id(name: String) = app.resources.getIdentifier(name, "id", app.packageName)
+
+        val st = Store.settings(app)
+        val wr = st.optJSONObject("widgetRows")
+        val legacy = st.optBoolean("widgetUpcoming", true)
+        for (key in keys) {
+            val def = if (key == "upcoming" || key == "upcomingMention") legacy else true
+            val show = wr?.optBoolean(key, def) ?: def
+            rv.setViewVisibility(id("row_$key"), if (show) View.VISIBLE else View.GONE)
+        }
 
         for (key in keys) {
             val items = rows[key] ?: emptyList()

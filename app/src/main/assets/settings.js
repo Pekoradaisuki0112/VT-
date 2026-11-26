@@ -182,7 +182,14 @@ async function load() {
     }
     
     document.getElementById('enable10Min').checked = s.enable10Min ?? false;
-    document.getElementById('widgetUpcoming').checked = s.widgetUpcoming ?? true;
+    const wr = s.widgetRows || {};
+    const legacyUp = s.widgetUpcoming ?? true;
+    document.getElementById('widgetRowLive').checked = wr.live ?? true;
+    document.getElementById('widgetRowMention').checked = wr.mention ?? true;
+    document.getElementById('widgetRowTwitch').checked = wr.twitch ?? true;
+    document.getElementById('widgetRowTc').checked = wr.tc ?? true;
+    document.getElementById('widgetRowUpcoming').checked = wr.upcoming ?? legacyUp;
+    document.getElementById('widgetRowUpcomingMention').checked = wr.upcomingMention ?? legacyUp;
   }
   
   if (data.status) {
@@ -315,7 +322,14 @@ async function saveSettings() {
     },
     notifyMode: document.querySelector('input[name="notifyMode"]:checked').value,
     enable10Min: document.getElementById('enable10Min').checked,
-    widgetUpcoming: document.getElementById('widgetUpcoming').checked
+    widgetRows: {
+      live: document.getElementById('widgetRowLive').checked,
+      mention: document.getElementById('widgetRowMention').checked,
+      twitch: document.getElementById('widgetRowTwitch').checked,
+      tc: document.getElementById('widgetRowTc').checked,
+      upcoming: document.getElementById('widgetRowUpcoming').checked,
+      upcomingMention: document.getElementById('widgetRowUpcomingMention').checked
+    }
   };
   await chrome.storage.local.set({ settings });
 }
@@ -625,7 +639,12 @@ document.getElementById('youtubeRssUpcoming').addEventListener('change', saveSet
 document.getElementById('notifyAll').addEventListener('change', saveSettings);
 document.getElementById('notifyRecent').addEventListener('change', saveSettings);
 document.getElementById('enable10Min').addEventListener('change', saveSettings);
-document.getElementById('widgetUpcoming').addEventListener('change', saveSettings);
+document.getElementById('widgetRowLive').addEventListener('change', saveSettings);
+document.getElementById('widgetRowMention').addEventListener('change', saveSettings);
+document.getElementById('widgetRowTwitch').addEventListener('change', saveSettings);
+document.getElementById('widgetRowTc').addEventListener('change', saveSettings);
+document.getElementById('widgetRowUpcoming').addEventListener('change', saveSettings);
+document.getElementById('widgetRowUpcomingMention').addEventListener('change', saveSettings);
 
 document.getElementById('holodexAdd').addEventListener('click', addHolodex);
 document.getElementById('twitchAdd').addEventListener('click', addTwitch);
