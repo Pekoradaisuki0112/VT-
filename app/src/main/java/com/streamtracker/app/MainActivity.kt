@@ -151,7 +151,15 @@ class MainActivity : Activity() {
                 Store.putRaw(this@MainActivity, k, o.getString(k))
                 if (k == "settings") settingsChanged = true
             }
-            if (settingsChanged) Scheduler.scheduleNext(this@MainActivity)
+            if (settingsChanged) {
+                Scheduler.scheduleNext(this@MainActivity)
+                thread {
+                    try {
+                        WidgetUpdater.update(this@MainActivity)
+                    } catch (e: Exception) {
+                    }
+                }
+            }
         }
 
         @JavascriptInterface

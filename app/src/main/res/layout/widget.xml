@@ -4,41 +4,10 @@
     android:layout_height="match_parent"
     android:background="@drawable/widget_bg"
     android:orientation="vertical"
-    android:padding="8dp">
+    android:padding="6dp">
 
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
-
-        <TextView
-            android:id="@+id/widget_title"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="📡 直播追蹤"
-            android:textColor="#FFFFFF"
-            android:textSize="14sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/widget_time"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textColor="#B0B0C0"
-            android:textSize="11sp" />
-
-        <TextView
-            android:id="@+id/widget_refresh"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:padding="6dp"
-            android:text="🔄"
-            android:textSize="14sp" />
-    </LinearLayout>
-
-    <LinearLayout
+        android:id="@+id/row_live"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
@@ -48,6 +17,8 @@
         <TextView
             android:layout_width="26dp"
             android:layout_height="wrap_content"
+            android:shadowColor="#CC000000"
+            android:shadowRadius="3"
             android:text="🔴"
             android:textSize="14sp" />
 
@@ -55,8 +26,10 @@
             android:id="@+id/live_empty"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:shadowColor="#CC000000"
+            android:shadowRadius="3"
             android:text="無"
-            android:textColor="#808090"
+            android:textColor="#C0C0D0"
             android:textSize="12sp" />
 
         <ImageView
@@ -103,12 +76,22 @@
             android:id="@+id/live_more"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:shadowColor="#CC000000"
+            android:shadowRadius="3"
             android:textColor="#FFFFFF"
             android:textSize="12sp"
             android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/widget_open"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
     </LinearLayout>
 
     <LinearLayout
+        android:id="@+id/row_mention"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
@@ -118,6 +101,8 @@
         <TextView
             android:layout_width="26dp"
             android:layout_height="wrap_content"
+            android:shadowColor="#CC000000"
+            android:shadowRadius="3"
             android:text="💥"
             android:textSize="14sp" />
 
@@ -125,8 +110,10 @@
             android:id="@+id/mention_empty"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:shadowColor="#CC000000"
+            android:shadowRadius="3"
             android:text="無"
-            android:textColor="#808090"
+            android:textColor="#C0C0D0"
             android:textSize="12sp" />
 
         <ImageView
@@ -173,12 +160,15 @@
             android:id="@+id/mention_more"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:shadowColor="#CC000000"
+            android:shadowRadius="3"
             android:textColor="#FFFFFF"
             android:textSize="12sp"
             android:visibility="gone" />
     </LinearLayout>
 
     <LinearLayout
+        android:id="@+id/row_twitch"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
@@ -188,6 +178,8 @@
         <TextView
             android:layout_width="26dp"
             android:layout_height="wrap_content"
+            android:shadowColor="#CC000000"
+            android:shadowRadius="3"
             android:text="🟣"
             android:textSize="14sp" />
 
@@ -195,8 +187,10 @@
             android:id="@+id/twitch_empty"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:shadowColor="#CC000000"
+            android:shadowRadius="3"
             android:text="無"
-            android:textColor="#808090"
+            android:textColor="#C0C0D0"
             android:textSize="12sp" />
 
         <ImageView
@@ -243,12 +237,15 @@
             android:id="@+id/twitch_more"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:shadowColor="#CC000000"
+            android:shadowRadius="3"
             android:textColor="#FFFFFF"
             android:textSize="12sp"
             android:visibility="gone" />
     </LinearLayout>
 
     <LinearLayout
+        android:id="@+id/row_tc"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
@@ -258,6 +255,8 @@
         <TextView
             android:layout_width="26dp"
             android:layout_height="wrap_content"
+            android:shadowColor="#CC000000"
+            android:shadowRadius="3"
             android:text="🔵"
             android:textSize="14sp" />
 
@@ -265,8 +264,10 @@
             android:id="@+id/tc_empty"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:shadowColor="#CC000000"
+            android:shadowRadius="3"
             android:text="無"
-            android:textColor="#808090"
+            android:textColor="#C0C0D0"
             android:textSize="12sp" />
 
         <ImageView
@@ -313,12 +314,15 @@
             android:id="@+id/tc_more"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:shadowColor="#CC000000"
+            android:shadowRadius="3"
             android:textColor="#FFFFFF"
             android:textSize="12sp"
             android:visibility="gone" />
     </LinearLayout>
 
     <LinearLayout
+        android:id="@+id/row_upcoming"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
@@ -328,15 +332,19 @@
         <TextView
             android:layout_width="26dp"
             android:layout_height="wrap_content"
-            android:text="📅"
+            android:shadowColor="#CC000000"
+            android:shadowRadius="3"
+            android:text="🔔"
             android:textSize="14sp" />
 
         <TextView
             android:id="@+id/upcoming_empty"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:shadowColor="#CC000000"
+            android:shadowRadius="3"
             android:text="無"
-            android:textColor="#808090"
+            android:textColor="#C0C0D0"
             android:textSize="12sp" />
 
         <ImageView
@@ -383,12 +391,15 @@
             android:id="@+id/upcoming_more"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:shadowColor="#CC000000"
+            android:shadowRadius="3"
             android:textColor="#FFFFFF"
             android:textSize="12sp"
             android:visibility="gone" />
     </LinearLayout>
 
     <LinearLayout
+        android:id="@+id/row_upcomingMention"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
@@ -398,6 +409,8 @@
         <TextView
             android:layout_width="26dp"
             android:layout_height="wrap_content"
+            android:shadowColor="#CC000000"
+            android:shadowRadius="3"
             android:text="📆"
             android:textSize="14sp" />
 
@@ -405,8 +418,10 @@
             android:id="@+id/upcomingMention_empty"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:shadowColor="#CC000000"
+            android:shadowRadius="3"
             android:text="無"
-            android:textColor="#808090"
+            android:textColor="#C0C0D0"
             android:textSize="12sp" />
 
         <ImageView
@@ -453,6 +468,8 @@
             android:id="@+id/upcomingMention_more"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:shadowColor="#CC000000"
+            android:shadowRadius="3"
             android:textColor="#FFFFFF"
             android:textSize="12sp"
             android:visibility="gone" />

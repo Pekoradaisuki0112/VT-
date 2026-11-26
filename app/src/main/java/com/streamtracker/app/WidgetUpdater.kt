@@ -101,18 +101,16 @@ object WidgetUpdater {
         pool.shutdown()
 
         val rv = RemoteViews(app.packageName, R.layout.widget)
-        val last = Store.getString(app, "status")?.let { try { JSONObject(it).optString("lastCheck") } catch (e: Exception) { "" } } ?: ""
-        rv.setTextViewText(R.id.widget_time, last)
-
         val flags = PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         rv.setOnClickPendingIntent(
-            R.id.widget_title,
+            R.id.widget_open,
             PendingIntent.getActivity(app, 1, Intent(app, MainActivity::class.java), flags)
         )
-        rv.setOnClickPendingIntent(
-            R.id.widget_refresh,
-            PendingIntent.getForegroundService(app, 2, Intent(app, CheckService::class.java).putExtra("mode", "refresh"), flags)
-        )
+
+        val showUpcoming = Store.settings(app).optBoolean("widgetUpcoming", true)
+        val upVis = if (showUpcoming) View.VISIBLE else View.GONE
+        rv.setViewVisibility(R.id.row_upcoming, upVis)
+        rv.setViewVisibility(R.id.row_upcomingMention, upVis)
 
         fun id(name: String) = app.resources.getIdentifier(name, "id", app.packageName)
 

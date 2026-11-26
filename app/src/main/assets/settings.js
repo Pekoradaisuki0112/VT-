@@ -182,6 +182,7 @@ async function load() {
     }
     
     document.getElementById('enable10Min').checked = s.enable10Min ?? false;
+    document.getElementById('widgetUpcoming').checked = s.widgetUpcoming ?? true;
   }
   
   if (data.status) {
@@ -313,7 +314,8 @@ async function saveSettings() {
       upcoming: document.getElementById('youtubeRssUpcoming').checked
     },
     notifyMode: document.querySelector('input[name="notifyMode"]:checked').value,
-    enable10Min: document.getElementById('enable10Min').checked
+    enable10Min: document.getElementById('enable10Min').checked,
+    widgetUpcoming: document.getElementById('widgetUpcoming').checked
   };
   await chrome.storage.local.set({ settings });
 }
@@ -623,6 +625,7 @@ document.getElementById('youtubeRssUpcoming').addEventListener('change', saveSet
 document.getElementById('notifyAll').addEventListener('change', saveSettings);
 document.getElementById('notifyRecent').addEventListener('change', saveSettings);
 document.getElementById('enable10Min').addEventListener('change', saveSettings);
+document.getElementById('widgetUpcoming').addEventListener('change', saveSettings);
 
 document.getElementById('holodexAdd').addEventListener('click', addHolodex);
 document.getElementById('twitchAdd').addEventListener('click', addTwitch);
