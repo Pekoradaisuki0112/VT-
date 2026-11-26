@@ -27,7 +27,17 @@ const FIXED_HOLODEX = {
   "UCHnbtVLZYGuKkGh6iFxxTpw": "杏夜 くもり",
   "UC3GangzfplnY9jiahVA1jZA": "ステラ・マクダウェル",
   "UCg63a3lk6PNeWhVvMRM_mrQ": "小野町 春香",
-  "UCUcEkZWABS17ySRzR9W1Bxg": "月見 ひとか"
+  "UCUcEkZWABS17ySRzR9W1Bxg": "月見 ひとか",
+  "UCg4x4QmjPx0I1HNQp9h1xvg": "Ren.ch戌月れん",
+  "UCh03lxwbX8zXkeGyOMZJ9Ow": "YuuRi Channel",
+  "UC22BVlBsZc6ta3Dqz75NU6Q": "飯田ぽち。【Iida Pochi.】",
+  "UC3xQCiEPSkco54WhuiDcngw": "YOSHIKA⁂Ch.",
+  "UCJABeTIKrhExlG6tBTov_ZA": "ブランク・ウリカ - Blanc Ulica -",
+  "UCi2IRVADWRCkrZdAPwEw_dg": "Yoto 夜都 | JP Vtuber",
+  "UCDqno_7LWobowaVc_vzUuCA": "稍 麦 - yayamugi -",
+  "UCAoKkBp0Qj0xW0NEOp7G4hw": "渚沢シチ / Shichi Channel【ミクスト】",
+  "UCKCb7zirdauYVUPokYvoNTQ": "海琳あおい / Mitama Aoi",
+  "UCT16mw3e7Lm8DZzjnRfealg": "MIONch.蒼羽未音"
 };
 
 const FIXED_TWITCH = {
