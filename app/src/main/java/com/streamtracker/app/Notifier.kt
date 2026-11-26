@@ -63,7 +63,7 @@ object Notifier {
         val base = (System.currentTimeMillis() % 100000000L).toInt()
         list.forEachIndexed { i, n ->
             val id = base + i
-            val view = Intent(Intent.ACTION_VIEW, Uri.parse(n.url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            val view = Links.viewIntent(ctx, n.url)
             val pi = PendingIntent.getActivity(ctx, id, view, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
             val b = NotificationCompat.Builder(ctx, CH_ALERT)
                 .setSmallIcon(R.drawable.ic_stat)

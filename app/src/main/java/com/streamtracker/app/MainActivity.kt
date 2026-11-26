@@ -118,7 +118,7 @@ class MainActivity : Activity() {
 
     private fun openExternal(url: String) {
         try {
-            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+            startActivity(Links.viewIntent(this, url))
         } catch (e: Exception) {
         }
     }

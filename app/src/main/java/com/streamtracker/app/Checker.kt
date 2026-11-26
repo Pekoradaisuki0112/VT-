@@ -462,6 +462,8 @@ object Checker {
         val avatar: String, val type: String, val scheduled: Long, val link: String
     )
 
+    private const val DESKTOP_UA =
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
     private const val DEFAULT_AVATAR = "https://www.youtube.com/favicon.ico"
     private val linkRe = Regex("<entry>[\\s\\S]*?<link[^>]*href=\"([^\"]+)\"")
     private val titleRe = Regex("<entry>[\\s\\S]*?<title>([^<]+)</title>")
@@ -482,7 +484,11 @@ object Checker {
 
             val html = Http.request(
                 link,
-                headers = mapOf("Accept-Language" to "ja,en;q=0.8", "Cookie" to "CONSENT=YES+1; SOCS=CAI")
+                headers = mapOf(
+                    "User-Agent" to DESKTOP_UA,
+                    "Accept-Language" to "ja,en;q=0.8",
+                    "Cookie" to "CONSENT=YES+1; SOCS=CAI"
+                )
             ).body
 
             var avatar = DEFAULT_AVATAR
@@ -492,6 +498,10 @@ object Checker {
                     avatar = sizeRe.replaceFirst(m.replace("\\u0026", "&"), "=s240-c-k-c0x00ffffff-no-rj")
                     break
                 }
+            }
+
+            if (avatar == DEFAULT_AVATAR) {
+                avatar = "https://holodex.net/statics/channelImg/$channelId/100.png"
             }
 
             if (html.contains("isLiveNow\":true")) {

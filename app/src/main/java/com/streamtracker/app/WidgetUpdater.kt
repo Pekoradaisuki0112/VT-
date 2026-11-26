@@ -129,7 +129,7 @@ object WidgetUpdater {
                     val bmp = bmps[it.avatar]
                     if (bmp != null) rv.setImageViewBitmap(vid, bmp)
                     else rv.setImageViewResource(vid, R.drawable.avatar_placeholder)
-                    val view = Intent(Intent.ACTION_VIEW, Uri.parse(it.url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    val view = Links.viewIntent(app, it.url)
                     rv.setOnClickPendingIntent(vid, PendingIntent.getActivity(app, ("$key$i").hashCode(), view, flags))
                 } else {
                     rv.setViewVisibility(vid, View.GONE)
