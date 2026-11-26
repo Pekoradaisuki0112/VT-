@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>多平台直播追蹤器</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { background: #1E1E2E; }
+    .back { display:inline-block; color:#FCE4EC; text-decoration:none; font-size:16px; font-weight:700; margin-bottom:12px; }
+    body {
+      font-family: -apple-system, sans-serif;
+      background: linear-gradient(135deg, #1E1E2E 0%, #FDF5E6 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container { max-width: 100%; margin: 0 auto; }
+    h1 {
+      color: #FFFFFF;
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 24px;
+    }
+    .status {
+      background: #2B2D3E;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+    }
+    .stat {
+      padding: 12px;
+      background: #3B3D4E;
+      border-radius: 8px;
+    }
+    .stat-label { 
+      font-size: 13px; 
+      color: #FFFFFF; 
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .avatar-container {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      min-height: 72px;
+      align-items: center;
+    }
+    .avatar-small {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #4A55A2;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .avatar-small:hover {
+      transform: scale(1.05);
+      border-color: #FCE4EC;
+    }
+    .more-count-small {
+      font-size: 16px;
+      color: #FFFFFF;
+      font-weight: 600;
+      padding: 0 12px;
+    }
+    .empty-stat {
+      font-size: 12px;
+      color: #FFFFFF;
+      font-style: italic;
+    }
+    .time-info {
+      display: flex;
+      gap: 15px;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid #eee;
+    }
+    .time-info-item {
+      flex: 1;
+      text-align: center;
+    }
+    .time-info-label {
+      font-size: 11px;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+    .time-info-value {
+      font-size: 16px;
+      font-weight: 700;
+      color: #FCE4EC;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #2B2D3E;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card h2 {
+      font-size: 18px;
+      margin-bottom: 15px;
+      color: #FFFFFF;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #FFFFFF;
+    }
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid #4A55A2;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    input:focus {
+      outline: none;
+      border-color: #FCE4EC;
+    }
+    .help { font-size: 12px; color: #FFFFFF; margin-top: 5px; }
+    .help a { color: #FCE4EC; }
+    .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: #2B2D3E;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+    .add-section {
+      background: #2B2D3E;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 15px;
+    }
+    .add-row {
+      flex-wrap: wrap;
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .add-row input {
+      min-width: 0;
+      flex: 1;
+      padding: 8px;
+      border: 2px solid #4A55A2;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    button {
+      padding: 8px 16px;
+      background: #4A55A2;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    button:hover { background: #FCE4EC; }
+    .check-btn {
+      width: 100%;
+      padding: 15px;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+    .channel-list {
+      max-height: 200px;
+      overflow-y: auto;
+      margin-top: 10px;
+    }
+    .channel-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      background: #e0e0e0;
+      border: 1px solid #4A55A2;
+      border-radius: 6px;
+      margin-bottom: 5px;
+    }
+    .channel-name { flex: 1; font-size: 13px; }
+    .del-btn {
+      background: #ff4444;
+      padding: 4px 8px;
+      font-size: 12px;
+    }
+    .empty { text-align: center; padding: 20px; color: #FFFFFF; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="popup.html">← 返回</a>
+    <h1>📡 多平台直播追蹤器</h1>
+    
+    <div class="status">
+      <div class="status-grid">
+        <div class="stat">
+          <div class="stat-label">🔴 直播中</div>
+          <div class="avatar-container" id="liveAvatars">
+            <div class="empty-stat">無</div>
+          </div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">💥 聯動中</div>
+          <div class="avatar-container" id="mentionAvatars">
+            <div class="empty-stat">無</div>
+          </div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">📅 即將開始</div>
+          <div class="avatar-container" id="upcomingAvatars">
+            <div class="empty-stat">無</div>
+          </div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">📆 即將聯動</div>
+          <div class="avatar-container" id="upcomingMentionAvatars">
+            <div class="empty-stat">無</div>
+          </div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">🟣 Twitch</div>
+          <div class="avatar-container" id="twitchAvatars">
+            <div class="empty-stat">無</div>
+          </div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">🔵 TwitCasting</div>
+          <div class="avatar-container" id="tcAvatars">
+            <div class="empty-stat">無</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="time-info">
+        <div class="time-info-item">
+          <div class="time-info-label">🕐 最近檢查</div>
+          <div class="time-info-value" id="lastCheck">-</div>
+        </div>
+        <div class="time-info-item">
+          <div class="time-info-label">🔔 下次通知</div>
+          <div class="time-info-value" id="nextCheck">-</div>
+        </div>
+      </div>
+    </div>
+    
+    <button class="check-btn" id="checkBtn">🔄 立即檢查所有平台</button>
+    
+    <div class="grid">
+      <!-- Holodex -->
+      <div class="card">
+        <h2>🎬 Holodex (YouTube)</h2>
+        <div class="form-group">
+          <label>API Key</label>
+          <input type="password" id="holodexKey" placeholder="輸入 API Key">
+          <div class="help">在 <a href="https://holodex.net/login" target="_blank">Holodex</a> 登入後取得</div>
+        </div>
+        
+        <div class="checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="holodexLive" checked>
+            <span>🔴 直播中</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="holodexMention" checked>
+            <span>💥 聯動中</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="holodexUpcoming" checked>
+            <span>📅 即將開始</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="holodexUpcomingMention" checked>
+            <span>📆 即將聯動</span>
+          </label>
+        </div>
+        
+        <div class="add-section">
+          <div class="add-row">
+            <input type="text" id="holodexId" placeholder="頻道 ID">
+            <button id="holodexAdd">➕ 新增</button>
+          </div>
+          <div class="channel-list" id="holodexList"></div>
+        </div>
+      </div>
+      
+      <!-- Twitch -->
+      <div class="card">
+        <h2>🟣 Twitch</h2>
+        <div class="form-group">
+          <label>Client ID</label>
+          <input type="text" id="twitchId" placeholder="輸入 Client ID">
+        </div>
+        <div class="form-group">
+          <label>Client Secret</label>
+          <input type="password" id="twitchSecret" placeholder="輸入 Client Secret">
+          <div class="help">在 <a href="https://dev.twitch.tv/console/apps" target="_blank">Twitch Dev</a> 建立應用程式</div>
+        </div>
+        
+        <div class="checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="twitchLive" checked>
+            <span>🔴 直播中</span>
+          </label>
+        </div>
+        
+        <div class="add-section">
+          <div class="add-row">
+            <input type="text" id="twitchLogin" placeholder="用戶名稱 (小寫)">
+            <input type="text" id="twitchName" placeholder="顯示名稱">
+            <button id="twitchAdd">➕ 新增</button>
+          </div>
+          <div class="channel-list" id="twitchList"></div>
+        </div>
+      </div>
+      
+      <!-- TwitCasting -->
+      <div class="card">
+        <h2>🔵 TwitCasting</h2>
+        <div class="form-group">
+          <label>API Key</label>
+          <input type="password" id="tcKey" placeholder="輸入 API Key">
+          <div class="help">在 <a href="https://apiv2.twitcasting.tv/" target="_blank">TwitCasting Dev</a> 註冊應用程式</div>
+        </div>
+        
+        <div class="checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="tcLive" checked>
+            <span>🔴 直播中</span>
+          </label>
+        </div>
+        
+        <div class="add-section">
+          <div class="add-row">
+            <input type="text" id="tcUser" placeholder="用戶 ID">
+            <input type="text" id="tcName" placeholder="顯示名稱">
+            <button id="tcAdd">➕ 新增</button>
+          </div>
+          <div class="channel-list" id="tcList"></div>
+        </div>
+      </div>
+      
+      <!-- YouTube RSS -->
+      <div class="card">
+        <h2>📺 YouTube RSS</h2>
+        <div class="help" style="margin-bottom: 15px;">透過 RSS 訂閱源檢測 YouTube 直播</div>
+        
+        <div class="checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="youtubeRssLive" checked>
+            <span>🔴 直播中</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="youtubeRssUpcoming" checked>
+            <span>📅 即將開始</span>
+          </label>
+        </div>
+        
+        <div class="add-section">
+          <div class="add-row">
+            <input type="text" id="youtubeRssId" placeholder="頻道 ID">
+            <button id="youtubeRssAdd">➕ 新增</button>
+          </div>
+          <div class="channel-list" id="youtubeRssList"></div>
+        </div>
+      </div>
+      
+      <!-- 通知模式設定 -->
+      <div class="card">
+        <h2>⚙️ 通知模式設定</h2>
+        
+        <div class="form-group">
+          <label>通知模式 (每小時 05 分固定傳送)</label>
+          <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 10px;">
+            <label style="display: flex; align-items: center; gap: 10px; padding: 12px; background: #2B2D3E; border-radius: 6px; cursor: pointer;">
+              <input type="radio" name="notifyMode" value="all" id="notifyAll" checked style="width: 20px; height: 20px;">
+              <span style="font-size: 14px;">🔔 所有直播(包含之前開始的)</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 10px; padding: 12px; background: #2B2D3E; border-radius: 6px; cursor: pointer;">
+              <input type="radio" name="notifyMode" value="recent" id="notifyRecent" style="width: 20px; height: 20px;">
+              <span style="font-size: 14px;">⏰ 只通知近期的直播</span>
+            </label>
+          </div>
+          <div class="help" style="margin-top: 8px;">
+            只通知近期 = 只通知在這個小時開始的直播(例如 3:05 通知只會通知 2:15-4:00 之間開始的直播)
+          </div>
+        </div>
+        
+        <div class="form-group" style="margin-top: 20px;">
+          <label>額外檢查模式</label>
+          <div class="checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="enable10Min">
+              <span>⚡ 10分鐘快速模式</span>
+            </label>
+          </div>
+          <div class="help" style="margin-top: 8px;">
+            每小時 15 分、25 分、35 分、45 分、55 分傳送一次前 10 分鐘內開始的通知
+          </div>
+        </div>
+        
+        <div class="help" style="margin-top: 20px; padding: 12px; background: #fff3cd; border-radius: 6px; color: #856404;">
+          <strong>說明:</strong>這裡的「直播」包含所有勾選的類型:🔴 直播中、💥 聯動中、📅 即將開始、📆 即將聯動
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script src="shim.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>
