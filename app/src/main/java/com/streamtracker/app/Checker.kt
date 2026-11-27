@@ -476,6 +476,29 @@ object Checker {
         Regex("\"avatar\":\\{\"thumbnails\":\\[\\{\"url\":\"(https:[^\"]+)\""),
         Regex("\"ownerProfileUrl\"[\\s\\S]{0,3000}?\"(https://yt3\\.(?:ggpht|googleusercontent)\\.com/[^\"]+)\"")
     )
+    private val ogImageRe = Regex("<meta[^>]+property=\"og:image\"[^>]+content=\"([^\"]+)\"")
+    private val imageSrcRe = Regex("<link[^>]+rel=\"image_src\"[^>]+href=\"([^\"]+)\"")
+    private val avatarCache = java.util.concurrent.ConcurrentHashMap<String, String>()
+
+    private fun channelAvatar(channelId: String): String? {
+        avatarCache[channelId]?.let { return it }
+        return try {
+            val h = Http.request(
+                "https://www.youtube.com/channel/$channelId",
+                headers = mapOf("User-Agent" to DESKTOP_UA, "Accept-Language" to "zh-TW,zh;q=0.9,en;q=0.8")
+            ).body
+            val m = (ogImageRe.find(h) ?: imageSrcRe.find(h))?.groupValues?.get(1)
+            if (m.isNullOrEmpty() || !m.contains("yt3.")) null
+            else {
+                val url = sizeRe.replaceFirst(m.replace("&amp;", "&"), "=s240-c-k-c0x00ffffff-no-rj")
+                avatarCache[channelId] = url
+                url
+            }
+        } catch (e: Exception) {
+            null
+        }
+    }
+
     private val sizeRe = Regex("=s\\d+[^\"]*")
 
     private fun fetchRss(channelId: String, channelName: String, now: Long): Rss? {
@@ -504,8 +527,9 @@ object Checker {
                 }
             }
 
+
             if (avatar == DEFAULT_AVATAR) {
-                avatar = "https://holodex.net/statics/channelImg/$channelId/100.png"
+                channelAvatar(channelId)?.let { avatar = it }
             }
 
             if (html.contains("isLiveNow\":true")) {
@@ -553,8 +577,7 @@ object Checker {
                     if (differs || prev?.optString("type") != "live") {
                         p.notifs += Notif(
                             "🔴 ${r.title}", r.channelName, r.link,
-                            if (r.avatar != DEFAULT_AVATAR) r.avatar else null,
-                            "https://holodex.net/statics/channelImg/${r.channelId}/100.png"
+                            if (r.avatar != DEFAULT_AVATAR) r.avatar else null
                         )
                     }
                 } else if (r.type == "upcoming" && st.flag("upcoming")) {

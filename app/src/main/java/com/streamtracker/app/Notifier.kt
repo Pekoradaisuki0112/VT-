@@ -19,7 +19,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 
-data class Notif(val title: String, val message: String, val url: String, val icon: String?, val fallbackIcon: String? = null)
+data class Notif(val title: String, val message: String, val url: String, val icon: String?)
 
 object Notifier {
     const val CH_ALERT = "streams"
@@ -51,7 +51,7 @@ object Notifier {
             list.map { n ->
                 async(Dispatchers.IO) {
                     try {
-                        (n.icon?.let { Http.bytes(it) } ?: n.fallbackIcon?.let { Http.bytes(it) })?.let { BitmapFactory.decodeByteArray(it, 0, it.size) }
+                        n.icon?.let { Http.bytes(it) }?.let { BitmapFactory.decodeByteArray(it, 0, it.size) }
                     } catch (e: Exception) {
                         null
                     }
