@@ -471,7 +471,10 @@ object Checker {
     private val avatarRes = listOf(
         Regex("\"videoOwnerRenderer\":\\{\"thumbnail\":\\{\"thumbnails\":\\[\\{\"url\":\"([^\"]+)\""),
         Regex("\"shortBylineRenderer\":\\{\"thumbnail\":\\{\"thumbnails\":\\[\\{\"url\":\"([^\"]+)\""),
-        Regex("\"channelThumbnail\":\\{\"thumbnails\":\\[\\{\"url\":\"([^\"]+)\"")
+        Regex("\"channelThumbnail\":\\{\"thumbnails\":\\[\\{\"url\":\"([^\"]+)\""),
+        Regex("\"channelThumbnailWithLinkRenderer\":\\{\"thumbnail\":\\{\"thumbnails\":\\[\\{\"url\":\"([^\"]+)\""),
+        Regex("\"avatar\":\\{\"thumbnails\":\\[\\{\"url\":\"(https:[^\"]+)\""),
+        Regex("\"ownerProfileUrl\"[\\s\\S]{0,3000}?\"(https://yt3\\.(?:ggpht|googleusercontent)\\.com/[^\"]+)\"")
     )
     private val sizeRe = Regex("=s\\d+[^\"]*")
 
@@ -486,8 +489,9 @@ object Checker {
                 link,
                 headers = mapOf(
                     "User-Agent" to DESKTOP_UA,
-                    "Accept-Language" to "ja,en;q=0.8",
-                    "Cookie" to "CONSENT=YES+1; SOCS=CAI"
+                    "Accept" to "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                    "Accept-Language" to "zh-TW,zh;q=0.9,en;q=0.8",
+                    "Cookie" to "CONSENT=YES+1"
                 )
             ).body
 
@@ -549,7 +553,8 @@ object Checker {
                     if (differs || prev?.optString("type") != "live") {
                         p.notifs += Notif(
                             "🔴 ${r.title}", r.channelName, r.link,
-                            if (r.avatar != DEFAULT_AVATAR) r.avatar else null
+                            if (r.avatar != DEFAULT_AVATAR) r.avatar else null,
+                            "https://holodex.net/statics/channelImg/${r.channelId}/100.png"
                         )
                     }
                 } else if (r.type == "upcoming" && st.flag("upcoming")) {
